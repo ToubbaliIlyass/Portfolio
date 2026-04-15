@@ -1,6 +1,240 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #b7a0ff;
+  --color-primary-light: #d4c5ff;
+  --color-accent: #06b6d4;
+  --color-dark-bg: #0a0a0a;
+  --color-dark-card: #1a1a1a;
+}
+
+* {
+  @apply antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-black text-white;
+  font-family: var(--font-body);
+}
+
+/* Editorial typography scale */
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* Premium body text */
+p {
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.text-hero {
+  font-size: clamp(3.5rem, 8vw, 8rem);
+}
+
+.text-large {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+/* Utility: Display font */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Smooth transitions */
+a,
+button {
+  @apply transition-all duration-300 ease-out;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-[#b7a0ff] text-black font-bold shadow-lg shadow-[#b7a0ff]/30 hover:bg-[#d4c5ff] hover:shadow-[#b7a0ff]/50 transition-all duration-300;
+}
+
+.btn-secondary {
+  @apply border-2 border-white/30 text-white font-bold hover:border-[#b7a0ff]/60 hover:bg-white/5 transition-all duration-300;
+}
+
+/* Scroll animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in-left {
+  animation: fadeInLeft 0.8s ease-out forwards;
+}
+
+.animate-fade-in-right {
+  animation: fadeInRight 0.8s ease-out forwards;
+}
+
+/* Card stack animation */
+@keyframes cardStack {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    z-index: 30;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    z-index: 30;
+  }
+  40% {
+    opacity: 0.5;
+    transform: translateY(-12px) scale(0.96);
+    z-index: 20;
+  }
+  50% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.92);
+    z-index: 10;
+  }
+  70% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.92);
+    z-index: 10;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    z-index: 30;
+  }
+}
+
+.card-stack {
+  animation: cardStack 9s ease-in-out infinite;
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(183, 160, 255, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(183, 160, 255, 0.5);
+}
+
+/* Focus styles */
+input:focus,
+textarea:focus {
+  @apply outline-none ring-2 ring-[#7c4dff]/50;
+}
+
+/* Project Scroll Animation */
+.project-scroll-container {
+  height: 200vh;
+  position: relative;
+}
+
+.project-sticky-wrapper {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.project-image-container {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.1s linear, border-radius 0.3s ease;
+  will-change: transform, width, height;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-info-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  pointer-events: none;
+}
+
+.project-scroll-container.scrolled .project-info-overlay {
+  opacity: 1;
+  pointer-events: auto;
 }
